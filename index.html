@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+  <title>✨ Happy Diwali — HARSH AGGSI ✨</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      background: radial-gradient(circle at top, #2a004f, #000010 80%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+      color: #fff;
+    }
+
+    h1 {
+      font-size: 3rem;
+      color: gold;
+      text-shadow: 0 0 10px gold, 0 0 25px #ffdd33, 0 0 50px orange;
+      animation: glow 2s infinite alternate;
+      text-align: center;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px gold, 0 0 25px #ffb347; }
+      to { text-shadow: 0 0 20px #ffd700, 0 0 40px #ff7b00; }
+    }
+
+    p {
+      font-size: 1.2rem;
+      margin-top: 10px;
+      color: #ffe;
+      text-align: center;
+      max-width: 600px;
+      line-height: 1.6;
+    }
+
+    .diya {
+      width: 100px;
+      height: 100px;
+      margin-top: 40px;
+      animation: float 3s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100% { transform: translateY(0); }
+      50% { transform: translateY(-10px); }
+    }
+
+    #fireworksCanvas {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="fireworksCanvas"></canvas>
+
+  <h1>🎆 Happy Diwali 🎆<br><span style="font-size:2.4rem;color:#ffea00;">𝐇𝐀𝐑𝐒𝐇 𝐀𝐆𝐆𝐒𝐈</span></h1>
+  <p>✨ May your life be filled with light, joy, and endless success.<br>
+  Wishing you and your family a sparkling <strong>Diwali!</strong> ✨</p>
+
+  <svg class="diya" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+    <path fill="#3b1a1a" d="M12 44c6-8 24-10 24-10s18 2 24 10c-12 6-36 6-48 0z"/>
+    <path fill="#ffd27f" d="M32 10s-6 6-6 12c0 8 6 14 6 14s6-6 6-14c0-6-6-12-6-12z"/>
+    <ellipse cx="32" cy="52" rx="26" ry="6" fill="#472222"/>
+  </svg>
+
+  <script>
+    // Fireworks animation ✨
+    const canvas = document.getElementById('fireworksCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+    function resize(){ W = canvas.width = innerWidth; H = canvas.height = innerHeight; }
+    resize(); window.addEventListener('resize', resize);
+
+    const particles = [];
+    function rand(min, max){ return Math.random() * (max - min) + min; }
+
+    class Particle {
+      constructor(x, y, color) {
+        this.x = x; this.y = y;
+        this.vx = rand(-3, 3); this.vy = rand(-5, -1);
+        this.life = rand(60, 100);
+        this.age = 0;
+        this.color = color;
+        this.size = rand(2, 4);
+      }
+      update() {
+        this.x += this.vx;
+        this.y += this.vy;
+        this.vy += 0.05;
+        this.age++;
+      }
+      draw() {
+        ctx.globalAlpha = 1 - this.age / this.life;
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fillStyle = this.color;
+        ctx.fill();
+      }
+    }
+
+    function burst(x, y) {
+      const colors = ['#FFD700', '#FF6B6B', '#FFA500', '#FF4500', '#FFF5BA'];
+      for (let i = 0; i < 60; i++) {
+        particles.push(new Particle(x, y, colors[Math.floor(rand(0, colors.length))]));
+      }
+    }
+
+    function loop() {
+      ctx.fillStyle = 'rgba(0, 0, 0, 0.2)';
+      ctx.fillRect(0, 0, W, H);
+      for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.update(); p.draw();
+        if (p.age > p.life) particles.splice(i, 1);
+      }
+      requestAnimationFrame(loop);
+    }
+
+    loop();
+    setInterval(() => burst(rand(100, W - 100), rand(100, H / 2)), 800);
+  </script>
+</body>
+</html>
